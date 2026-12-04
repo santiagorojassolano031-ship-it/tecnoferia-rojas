@@ -35,7 +35,7 @@ body {
   margin: 0 auto;
 }
 
-/* Encabezado y navegación */
+
 .encabezado {
   background-color: var(--color-primario);
   color: var(--color-blanco);
@@ -100,7 +100,7 @@ body {
   text-decoration: underline;
 }
 
-/* Sección Hero */
+
 .hero {
   background-color: #eef7ed;
   text-align: center;
@@ -131,7 +131,7 @@ body {
   margin-bottom: 1.75rem;
 }
 
-/* Botones */
+
 .btn-primario {
   display: inline-block;
   background-color: var(--color-primario);
@@ -202,7 +202,6 @@ body {
   color: var(--color-texto-secundario);
 }
 
-/* Formulario centrado */
 .seccion-inscripcion {
   padding: 2rem 0 4rem;
 }
@@ -293,7 +292,7 @@ body {
   border: 1px solid #fca5a5;
 }
 
-/* Pie de página */
+
 .pie-pagina {
   background-color: var(--color-primario);
   color: var(--color-blanco);
@@ -306,7 +305,6 @@ body {
   margin-top: 0.35rem;
 }
 
-/* Vista Escritorio (768px en adelante) */
 @media (min-width: 768px) {
   .menu-hamburguesa {
     display: none;
@@ -340,7 +338,7 @@ body {
     padding: 2.25rem;
   }
 }
-/* Estilos para el logo FET y las imágenes de las charlas */
+
 .marca-enlace {
   display: flex;
   align-items: center;
@@ -395,7 +393,7 @@ body {
     text-align: left;
   }
 }
-/* Columnas del pie de página (Sedes y Contacto) */
+
 .footer-contenido {
   display: flex;
   flex-direction: column;

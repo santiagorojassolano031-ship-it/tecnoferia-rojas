@@ -1,0 +1,47 @@
+{
+  "charlas": [
+    {
+      "id": 1,
+      "titulo": "Introducción a la Ciberseguridad",
+      "ponente": "Ing. Laura Pérez",
+      "hora": "9:00 a. m.",
+      "sala": "Auditorio Principal",
+      "imagen": "img/ciberseguridad.jpg"
+    },
+    {
+      "id": 2,
+      "titulo": "Desarrollo Web Moderno con APIs",
+      "ponente": "Ing. Carlos Gómez",
+      "hora": "10:30 a. m.",
+      "sala": "Sala de Sistemas 1",
+      "imagen": "img/desarrollo-web.webp"
+    },
+    {
+      "id": 3,
+      "titulo": "Redes Cloud y Virtualización",
+      "ponente": "Ing. Andrés Rojas",
+      "hora": "2:00 p. m.",
+      "sala": "Laboratorio de Redes",
+      "imagen": "img/redes-cloud.avif"
+    },
+    {
+      "id": 4,
+      "titulo": "Inteligencia Artificial Aplicada",
+      "ponente": "Ing. Sofía Méndez",
+      "hora": "3:30 p. m.",
+      "sala": "Auditorio Principal",
+      "imagen": "img/ia.jpg"
+    }
+  ],
+  "inscripciones": [
+    {
+      "nombre": "santiago",
+      "correo": "santaigorojassolano031@gmail.com",
+      "programa": "Ingeniería de Software",
+      "charla": "Inteligencia Artificial Aplicada",
+      "aceptaDatos": true,
+      "fechaRegistro": "2026-12-04T19:28:08.876Z",
+      "id": 1
+    }
+  ]
+}

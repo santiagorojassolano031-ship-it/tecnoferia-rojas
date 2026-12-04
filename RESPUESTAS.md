@@ -1,22 +1,31 @@
-# Respuestas del Taller - Interfaces I
+# Respuestas del Taller – TecnoFeria FET 2026
 
-## Parte 1: Git y GitHub
+**Estudiante:** Santiago Rojas Solano
+**Programa:** Ingeniería de Software – FET
 
-### 1. ¿Qué diferencia hay entre Git y GitHub?
-Git es el programa de control de versiones que se instala en el computador para guardar el historial de cambios del código de forma local. GitHub es la plataforma en la nube donde subimos esos repositorios para respaldarlos, compartirlos y publicarlos en internet (como con GitHub Pages).
+### 1. HTML semántico y accesibilidad
+Para el proyecto usé etiquetas como `<header>`, `<nav>`, `<main>`, `<section>`, `<article>` y `<footer>` en vez de llenar todo de `<div>`. Aprendí que así el navegador y los lectores de pantalla entienden mejor qué es cada parte de la página.
 
-### 2. Explique con sus palabras qué hacen git add, git commit, git push, git pull y git status.
-- **git status:** Muestra el estado actual del proyecto (qué archivos se modificaron, cuáles están listos para guardarse y en qué rama estoy).
-- **git add:** Prepara los archivos modificados en el área de espera (staging) para incluirlos en la siguiente versión.
-- **git commit:** Guarda de forma permanente una captura o versión de esos cambios en el historial local con un mensaje descriptivo.
-- **git push:** Sube los commits locales hacia el repositorio remoto en GitHub.
-- **git pull:** Descarga y actualiza en mi computador los cambios más recientes que estén en GitHub.
+Sobre accesibilidad, lo que hice fue:
+- Ponerle `alt` al logo y a las imágenes de las charlas.
+- Conectar cada `<label for="...">` con su `<input>` o `<select>`.
+- Usar ARIA en el menú hamburguesa (`aria-label`, `aria-expanded`, `aria-controls`) y `aria-live="polite"` en los mensajes del formulario, para que los lectores de pantalla avisen cuando algo cambia.
 
-### 3. ¿Qué es una rama y para qué sirve trabajar con ramas?
-Una rama es una línea de trabajo independiente dentro del mismo proyecto. Sirve para desarrollar partes nuevas (como el HTML, el CSS o el JavaScript) sin afectar el código que ya funciona bien en la rama principal (`main`), permitiendo probar todo antes de unirlo.
+### 2. Mobile-First, Flexbox y Grid
+Mobile-first es empezar a diseñar la página para el celular, con una sola columna y el menú desplegable, y después adaptarla a pantallas más grandes con `@media (min-width: 768px)`. Me pareció más ordenado porque no toca estar reescribiendo estilos.
 
-### 4. ¿Qué es un conflicto de fusión (merge conflict) y cómo se resuelve?
-Ocurre cuando dos ramas modifican las mismas líneas de un mismo archivo y Git no sabe cuál cambio dejar al intentar unirlas. Se resuelve abriendo el archivo, revisando las marcas de conflicto (`<<<<<<<`, `=======`, `>>>>>>>`), dejando el código correcto, borrando esas marcas y haciendo un nuevo `git add` y `git commit`.
+- **Flexbox** lo usé en la barra de navegación (`.nav-contenedor`), dentro de las tarjetas de las charlas (`.tarjeta-charla`) y en las casillas de verificación.
+- **Grid** lo usé en la agenda (`.agenda-grid`) y en las columnas del footer (`.footer-contenido`) cuando se ve en computador, con `grid-template-columns: repeat(2, 1fr)`.
 
-### 5. ¿Para qué sirve el archivo .gitignore?
-Sirve para indicarle a Git qué carpetas o archivos debe ignorar para no rastrearlos ni subirlos a GitHub, como la carpeta pesada `node_modules/` o archivos privados.
+### 3. Validación del formulario y Fetch API
+Validé el formulario con JavaScript antes de enviarlo para no hacer peticiones al servidor por gusto y para avisarle al usuario de una vez si algo está mal (correo con formato incorrecto, nombre muy corto o si no aceptó el tratamiento de datos).
+
+Con `fetch()` y `async/await` la página se comunica con el servidor sin recargarse:
+- **GET `/charlas`:** trae la programación para armar las tarjetas y las opciones del selector.
+- **POST `/inscripciones`:** manda los datos del participante en JSON y, si todo sale bien, muestra un mensaje de confirmación.
+
+### 4. Python (Flask) y JSON
+Hice un servidor pequeño con Flask (`app.py`) que corre en el puerto 5000 y guarda y lee la información en el archivo `data/db.json`. Así separé la parte visual (HTML, CSS y JS) de la parte donde se guardan los datos, y cada inscripción queda con un id único.
+
+### 5. Git y despliegue
+Fui haciendo commits por etapas: primero la estructura y los mockups, luego el HTML/CSS con las imágenes, después el JavaScript con el servidor en Python y al final la documentación. Con eso se puede ver el avance y devolverse si algo se daña. La parte estática la publiqué en GitHub Pages desde la rama `main`.

@@ -1,0 +1,434 @@
+:root {
+  --color-primario: #2b8a1e;
+  --color-primario-hover: #1e6315;
+  --color-acento: #1e3a8a;
+  --color-texto: #1f2937;
+  --color-texto-secundario: #4b5563;
+  --color-fondo: #f8fafc;
+  --color-blanco: #ffffff;
+  --color-borde: #cbd5e1;
+  --color-error: #dc2626;
+  --fuente-base: "Inter", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--fuente-base);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+}
+
+.contenedor {
+  width: 92%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Encabezado y navegación */
+.encabezado {
+  background-color: var(--color-primario);
+  color: var(--color-blanco);
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.nav-contenedor {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.logo {
+  color: var(--color-blanco);
+  text-decoration: none;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.menu-hamburguesa {
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: var(--color-blanco);
+  font-size: 1.5rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.navegacion {
+  display: none;
+  width: 100%;
+  margin-top: 0.85rem;
+}
+
+.navegacion.activo {
+  display: block;
+}
+
+.nav-lista {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.nav-lista a {
+  color: var(--color-blanco);
+  text-decoration: none;
+  font-weight: 600;
+  display: block;
+  padding: 0.35rem 0;
+}
+
+.nav-lista a:hover,
+.nav-lista a:focus {
+  text-decoration: underline;
+}
+
+/* Sección Hero */
+.hero {
+  background-color: #eef7ed;
+  text-align: center;
+  padding: 3.5rem 0;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.hero-contenido {
+  max-width: 780px;
+}
+
+.hero h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-primario);
+  margin-bottom: 1rem;
+}
+
+.hero-descripcion {
+  font-size: 1.05rem;
+  color: var(--color-texto);
+  margin-bottom: 0.85rem;
+}
+
+.hero-detalle {
+  font-weight: 600;
+  color: var(--color-texto-secundario);
+  margin-bottom: 1.75rem;
+}
+
+/* Botones */
+.btn-primario {
+  display: inline-block;
+  background-color: var(--color-primario);
+  color: var(--color-blanco);
+  font-family: var(--fuente-base);
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 0.85rem 2rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-primario:hover,
+.btn-primario:focus {
+  background-color: var(--color-primario-hover);
+}
+
+.btn-bloque {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+/* Agenda */
+.seccion-agenda {
+  padding: 3.5rem 0;
+}
+
+.seccion-agenda h2,
+.seccion-inscripcion h2 {
+  text-align: center;
+  font-size: 1.65rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+  color: var(--color-texto);
+}
+
+.agenda-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.tarjeta-charla {
+  background-color: var(--color-blanco);
+  border: 1px solid var(--color-primario);
+  border-left: 5px solid var(--color-primario);
+  border-radius: 10px;
+  padding: 1.35rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.tarjeta-charla h3 {
+  font-size: 1.15rem;
+  color: var(--color-acento);
+  margin-bottom: 0.5rem;
+}
+
+.tarjeta-charla .ponente {
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.tarjeta-charla .horario {
+  font-size: 0.92rem;
+  color: var(--color-texto-secundario);
+}
+
+/* Formulario centrado */
+.seccion-inscripcion {
+  padding: 2rem 0 4rem;
+}
+
+.formulario-card {
+  background-color: var(--color-blanco);
+  border: 1px solid var(--color-borde);
+  border-radius: 12px;
+  padding: 1.75rem;
+  width: 100%;
+  max-width: 580px;
+  margin: 0 auto;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.campo-grupo {
+  margin-bottom: 1.15rem;
+}
+
+.campo-grupo label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.campo-grupo input,
+.campo-grupo select {
+  display: block;
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  font-family: var(--fuente-base);
+  font-size: 0.95rem;
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+  border: 1px solid #94a3b8;
+  border-radius: 6px;
+}
+
+.campo-grupo input:focus,
+.campo-grupo select:focus {
+  outline: 2px solid var(--color-primario);
+  border-color: var(--color-primario);
+  background-color: var(--color-blanco);
+}
+
+.campo-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+.campo-checkbox input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-primario);
+}
+
+.error-msg {
+  display: block;
+  color: var(--color-error);
+  font-size: 0.85rem;
+  font-weight: 600;
+  min-height: 1.2rem;
+  margin-top: 0.25rem;
+}
+
+.mensaje-estado {
+  margin-top: 1rem;
+  padding: 0.85rem;
+  border-radius: 6px;
+  font-weight: 600;
+  text-align: center;
+  display: none;
+}
+
+.mensaje-estado.exito {
+  display: block;
+  background-color: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
+}
+
+.mensaje-estado.error {
+  display: block;
+  background-color: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+}
+
+/* Pie de página */
+.pie-pagina {
+  background-color: var(--color-primario);
+  color: var(--color-blanco);
+  text-align: center;
+  padding: 1.75rem 0;
+  font-size: 0.92rem;
+}
+
+.footer-contenido p + p {
+  margin-top: 0.35rem;
+}
+
+/* Vista Escritorio (768px en adelante) */
+@media (min-width: 768px) {
+  .menu-hamburguesa {
+    display: none;
+  }
+
+  .navegacion {
+    display: block;
+    width: auto;
+    margin-top: 0;
+  }
+
+  .nav-lista {
+    flex-direction: row;
+    gap: 2rem;
+  }
+
+  .hero {
+    padding: 4.5rem 0;
+  }
+
+  .hero h1 {
+    font-size: 2.6rem;
+  }
+
+  .agenda-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .formulario-card {
+    padding: 2.25rem;
+  }
+}
+/* Estilos para el logo FET y las imágenes de las charlas */
+.marca-enlace {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+}
+
+.logo-fet {
+  height: 46px;
+  width: auto;
+  background-color: var(--color-blanco);
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.tarjeta-charla {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.charla-info {
+  flex: 1;
+}
+
+.charla-img {
+  width: 105px;
+  height: 82px;
+  object-fit: cover;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.footer-contenido {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+@media (min-width: 768px) {
+  .charla-img {
+    width: 145px;
+    height: 100px;
+  }
+
+  .footer-contenido {
+    flex-direction: row;
+    justify-content: center;
+    gap: 1.5rem;
+    text-align: left;
+  }
+}
+/* Columnas del pie de página (Sedes y Contacto) */
+.footer-contenido {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  text-align: center;
+}
+
+.footer-marca {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.footer-titulo {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+@media (min-width: 768px) {
+  .footer-contenido {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    align-items: start;
+    text-align: left;
+    gap: 2rem;
+  }
+
+  .footer-marca {
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+  }
+}
